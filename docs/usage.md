@@ -28,7 +28,7 @@
 
 | 项 | 要求 |
 |----|------|
-| PHP | >= 7.4 |
+| PHP | >= 5.6 |
 | 扩展 | `ext-gd`（必须） |
 | GD 编译选项 | 建议启用 **FreeType**（中文字符渲染）、JPEG、PNG（一般默认都有） |
 
@@ -108,7 +108,7 @@ $data = $captcha->generate();
 
 // 2. 图像给前端，答案存服务端
 session_start();
-$_SESSION['captcha_dots'] = array_map(fn($d) => $d->toArray(), $data->getDots());
+$_SESSION['captcha_dots'] = array_map(function ($d) { return $d->toArray(); }, $data->getDots());
 header('Content-Type: application/json; charset=utf-8');
 echo json_encode($data->toArray(), JSON_UNESCAPED_SLASHES);
 
@@ -508,7 +508,7 @@ go-captcha 的各前端库（Vue/React/Angular/Svelte/Solid/UniApp）期望后�
 ```php
 // 生成接口 GET /captcha/click
 $data = $captcha->generate();
-$_SESSION['click_answer'] = array_map(fn($d) => $d->toArray(), $data->getDots());
+$_SESSION['click_answer'] = array_map(function ($d) { return $d->toArray(); }, $data->getDots());
 
 return json_encode([
     'code'  => 0,
@@ -560,7 +560,7 @@ Route::get('/captcha/click', function () {
         ->build();
     $data = $captcha->generate();
 
-    Session::put('captcha_dots', array_map(fn($d) => $d->toArray(), $data->getDots()));
+    Session::put('captcha_dots', array_map(function ($d) { return $d->toArray(); }, $data->getDots()));
 
     return response()->json($data->toArray());
 });

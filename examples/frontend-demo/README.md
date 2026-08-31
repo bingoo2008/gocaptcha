@@ -6,7 +6,7 @@
 
 ## 运行
 
-前置：仓库根目录已 `composer install`（`vendor/` 存在）；PHP ≥ 7.4 启用 `ext-gd`（建议 FreeType）。
+前置：仓库根目录已 `composer install`（`vendor/` 存在）；PHP ≥ 5.6 启用 `ext-gd`（建议 FreeType）。
 
 ```bash
 # 在仓库根目录执行

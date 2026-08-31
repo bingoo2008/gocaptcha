@@ -5,11 +5,10 @@ namespace Phgors\GoCaptcha\Tests\Click;
 use Phgors\GoCaptcha\Click\ClickBuilder;
 use Phgors\GoCaptcha\Click\ClickCaptchaData;
 use Phgors\GoCaptcha\Assets\DefaultAssets;
-use PHPUnit\Framework\TestCase;
 
-class ClickGenerateTest extends TestCase
+class ClickGenerateTest extends \PHPUnit_Framework_TestCase
 {
-    public function test_generate_returns_data_with_images_and_dots(): void
+    public function test_generate_returns_data_with_images_and_dots()
     {
         $captcha = ClickBuilder::make()
             ->setBackgrounds(DefaultAssets::backgrounds())
@@ -30,9 +29,9 @@ class ClickGenerateTest extends TestCase
         }
     }
 
-    public function test_generate_deterministic_with_seed(): void
+    public function test_generate_deterministic_with_seed()
     {
-        $build = function (int $seed) {
+        $build = function ($seed) {
             return ClickBuilder::make()
                 ->setBackgrounds(DefaultAssets::backgrounds())
                 ->setFonts(DefaultAssets::fonts())
@@ -51,7 +50,7 @@ class ClickGenerateTest extends TestCase
      * 回归：原实现把 imagettftext 基线坐标当作 Dot，导致字符边缘裁切、
      * 且与用户点击的视觉中心系统性偏差（>padding）使校验恒失败。
      */
-    public function test_dots_are_character_centers_within_canvas(): void
+    public function test_dots_are_character_centers_within_canvas()
     {
         $captcha = ClickBuilder::make()
             ->setBackgrounds(DefaultAssets::backgrounds())

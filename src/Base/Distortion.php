@@ -4,14 +4,14 @@ namespace Phgors\GoCaptcha\Base;
 
 final class Distortion
 {
-    private Rng $rng;
+    private $rng;
 
-    public function __construct(Rng $rng)
+    public function __construct($rng)
     {
         $this->rng = $rng;
     }
 
-    public function drawCircles(Canvas $canvas, int $num, Color $color, int $maxRadius = 4): void
+    public function drawCircles($canvas, $num, $color, $maxRadius = 4)
     {
         $c = $canvas->allocateColor($color);
         $w = $canvas->getWidth();
@@ -24,7 +24,7 @@ final class Distortion
         }
     }
 
-    public function drawDots(Canvas $canvas, int $num, Color $color): void
+    public function drawDots($canvas, $num, $color)
     {
         $c = $canvas->allocateColor($color);
         $w = $canvas->getWidth();
@@ -34,7 +34,7 @@ final class Distortion
         }
     }
 
-    public function drawSlimLines(Canvas $canvas, int $num, Color $color): void
+    public function drawSlimLines($canvas, $num, $color)
     {
         $c = $canvas->allocateColor($color);
         $w = $canvas->getWidth();

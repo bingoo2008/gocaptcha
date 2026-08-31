@@ -3,21 +3,21 @@ namespace Phgors\GoCaptcha\Base;
 
 final class Point
 {
-    private int $x;
-    private int $y;
+    private $x;
+    private $y;
 
-    public function __construct(int $x, int $y)
+    public function __construct($x, $y)
     {
         $this->x = $x;
         $this->y = $y;
     }
 
-    public function getX(): int
+    public function getX()
     {
         return $this->x;
     }
 
-    public function getY(): int
+    public function getY()
     {
         return $this->y;
     }

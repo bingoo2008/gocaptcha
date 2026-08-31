@@ -4,9 +4,8 @@ namespace Phgors\GoCaptcha\Tests\ImageData;
 
 use Phgors\GoCaptcha\ImageData\JpegImage;
 use Phgors\GoCaptcha\ImageData\PngImage;
-use PHPUnit\Framework\TestCase;
 
-class ImageDataTest extends TestCase
+class ImageDataTest extends \PHPUnit_Framework_TestCase
 {
     private function makeGd()
     {
@@ -15,28 +14,28 @@ class ImageDataTest extends TestCase
         return $res;
     }
 
-    public function test_jpeg_to_base64_has_data_uri_prefix(): void
+    public function test_jpeg_to_base64_has_data_uri_prefix()
     {
         $img = new JpegImage($this->makeGd());
         self::assertStringStartsWith('data:image/jpeg;base64,', $img->toBase64());
         $img->destroy();
     }
 
-    public function test_jpeg_to_base64_data_is_raw_base64(): void
+    public function test_jpeg_to_base64_data_is_raw_base64()
     {
         $img = new JpegImage($this->makeGd());
         self::assertSame($img->toBase64Data(), base64_encode($img->toBytes()));
         $img->destroy();
     }
 
-    public function test_png_to_base64_has_data_uri_prefix(): void
+    public function test_png_to_base64_has_data_uri_prefix()
     {
         $img = new PngImage($this->makeGd());
         self::assertStringStartsWith('data:image/png;base64,', $img->toBase64());
         $img->destroy();
     }
 
-    public function test_jpeg_bytes_start_with_magic(): void
+    public function test_jpeg_bytes_start_with_magic()
     {
         $img = new JpegImage($this->makeGd());
         $bytes = $img->toBytes();
@@ -44,7 +43,7 @@ class ImageDataTest extends TestCase
         $img->destroy();
     }
 
-    public function test_png_bytes_start_with_magic(): void
+    public function test_png_bytes_start_with_magic()
     {
         $img = new PngImage($this->makeGd());
         $bytes = $img->toBytes();
@@ -52,7 +51,7 @@ class ImageDataTest extends TestCase
         $img->destroy();
     }
 
-    public function test_save_to_file(): void
+    public function test_save_to_file()
     {
         $path = __DIR__ . '/../fixtures/out_test.png';
         $img = new PngImage($this->makeGd());

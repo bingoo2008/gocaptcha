@@ -6,13 +6,12 @@ use Phgors\GoCaptcha\Base\RangeVal;
 use Phgors\GoCaptcha\Base\Rng;
 use Phgors\GoCaptcha\Rotate\RotateBuilder;
 use Phgors\GoCaptcha\Rotate\RotateOptions;
-use PHPUnit\Framework\TestCase;
 
-class RotateChallengeTest extends TestCase
+class RotateChallengeTest extends \PHPUnit_Framework_TestCase
 {
-    private static string $fixturePath;
+    private static $fixturePath;
 
-    public static function setUpBeforeClass(): void
+    public static function setUpBeforeClass()
     {
         $dir = __DIR__ . '/../fixtures';
         if (!is_dir($dir)) {
@@ -29,7 +28,7 @@ class RotateChallengeTest extends TestCase
         imagedestroy($im);
     }
 
-    public function test_master_keeps_vertical_edge_while_thumb_is_rotated(): void
+    public function test_master_keeps_vertical_edge_while_thumb_is_rotated()
     {
         $options = (new RotateOptions())
             ->withRangeAngle(new RangeVal(90, 90));
@@ -69,9 +68,9 @@ class RotateChallengeTest extends TestCase
         imagedestroy($thumbGd);
     }
 
-    public function test_thumb_alpha_makes_thumb_more_transparent(): void
+    public function test_thumb_alpha_makes_thumb_more_transparent()
     {
-        $build = function (float $thumbAlpha): string {
+        $build = function ($thumbAlpha) {
             $options = (new RotateOptions())
                 ->withRangeAngle(new RangeVal(0, 0))
                 ->withThumbAlpha($thumbAlpha);
@@ -102,7 +101,7 @@ class RotateChallengeTest extends TestCase
     /**
      * @param resource|\GdImage $im
      */
-    private function avgOpacity($im, int $x0, int $y0, int $w, int $h): float
+    private function avgOpacity($im, $x0, $y0, $w, $h)
     {
         $sum = 0.0;
         $count = 0;
@@ -123,7 +122,7 @@ class RotateChallengeTest extends TestCase
     /**
      * @param resource|\GdImage $im
      */
-    private function avgBrightness($im, int $x0, int $y0, int $w, int $h): float
+    private function avgBrightness($im, $x0, $y0, $w, $h)
     {
         $sum = 0.0;
         $count = 0;

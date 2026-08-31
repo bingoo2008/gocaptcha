@@ -10,7 +10,7 @@ final class MaskProcessor
      * 生成拼图块：dest = 背景裁剪(bgCrop) 在 mask 形状内显示，并叠加 overlay（边框/高亮）。
      * 官方素材的形状信息在 alpha 通道（alpha=0 形状内、alpha=127 形状外）。
      */
-    public function applyAlpha(Canvas $dest, Canvas $bgCrop, Canvas $overlay, Canvas $mask): void
+    public function applyAlpha($dest, $bgCrop, $overlay, $mask)
     {
         $w = min($dest->getWidth(), $bgCrop->getWidth(), $overlay->getWidth(), $mask->getWidth());
         $h = min($dest->getHeight(), $bgCrop->getHeight(), $overlay->getHeight(), $mask->getHeight());
@@ -55,7 +55,7 @@ final class MaskProcessor
      * 在主图 (x,y) 处按 mask 形状叠 shadow 阴影，形成凹陷缺口。
      * mask alpha<127 为形状内；shadow alpha 越小阴影越深。
      */
-    public function cutHole(Canvas $master, Canvas $mask, Canvas $shadow, int $x, int $y): void
+    public function cutHole($master, $mask, $shadow, $x, $y)
     {
         $w = min($mask->getWidth(), $shadow->getWidth());
         $h = min($mask->getHeight(), $shadow->getHeight());

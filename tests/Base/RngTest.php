@@ -3,11 +3,10 @@ namespace Phgors\GoCaptcha\Tests\Base;
 
 use Phgors\GoCaptcha\Base\Rng;
 use Phgors\GoCaptcha\Base\RangeVal;
-use PHPUnit\Framework\TestCase;
 
-class RngTest extends TestCase
+class RngTest extends \PHPUnit_Framework_TestCase
 {
-    public function test_get_int_within_range(): void
+    public function test_get_int_within_range()
     {
         $rng = new Rng();
         for ($i = 0; $i < 100; $i++) {
@@ -17,7 +16,7 @@ class RngTest extends TestCase
         }
     }
 
-    public function test_seeded_reproducible(): void
+    public function test_seeded_reproducible()
     {
         $a = new Rng(123);
         $b = new Rng(123);
@@ -30,7 +29,7 @@ class RngTest extends TestCase
         self::assertSame($seqA, $seqB);
     }
 
-    public function test_range_uses_range_val(): void
+    public function test_range_uses_range_val()
     {
         $rng = new Rng(42);
         $v = $rng->range(new RangeVal(10, 20));
@@ -38,14 +37,14 @@ class RngTest extends TestCase
         self::assertLessThanOrEqual(20, $v);
     }
 
-    public function test_pick_returns_element_of_array(): void
+    public function test_pick_returns_element_of_array()
     {
         $rng = new Rng(1);
         $items = ['a', 'b', 'c'];
         self::assertContains($rng->pick($items), $items);
     }
 
-    public function test_shuffle_preserves_elements(): void
+    public function test_shuffle_preserves_elements()
     {
         $rng = new Rng(7);
         $items = ['a', 'b', 'c', 'd'];
@@ -54,7 +53,7 @@ class RngTest extends TestCase
         self::assertSame(['a', 'b', 'c', 'd'], $shuffled);
     }
 
-    public function test_shuffle_is_deterministic_with_seed(): void
+    public function test_shuffle_is_deterministic_with_seed()
     {
         $items = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
         $a = new Rng(42);
@@ -62,7 +61,7 @@ class RngTest extends TestCase
         self::assertSame($a->shuffle($items), $b->shuffle($items));
     }
 
-    public function test_two_instances_independent(): void
+    public function test_two_instances_independent()
     {
         $a = new Rng(42);
         $b = new Rng(42);
@@ -77,7 +76,7 @@ class RngTest extends TestCase
         self::assertSame($seqA, $seqB);
     }
 
-    public function test_get_int_throws_when_min_greater_than_max(): void
+    public function test_get_int_throws_when_min_greater_than_max()
     {
         $rng = new Rng(1);
         $this->expectException(\InvalidArgumentException::class);

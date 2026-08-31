@@ -7,27 +7,27 @@ use Phgors\GoCaptcha\Exception\ResourceException;
 
 final class RotateBuilder
 {
-    private RotateOptions $options;
+    private $options;
     /** @var string[] */
-    private array $backgrounds = [];
-    private ?Rng $rng = null;
+    private $backgrounds = [];
+    private $rng = null;
 
     public function __construct() { $this->options = new RotateOptions(); }
 
-    public static function make(): self { return new self(); }
+    public static function make() { return new self(); }
 
-    public function setOptions(RotateOptions $o): self { $this->options = $o; return $this; }
+    public function setOptions($o) { $this->options = $o; return $this; }
 
     /** @param string[] $backgrounds */
-    public function setBackgrounds(array $backgrounds): self { $this->backgrounds = $backgrounds; return $this; }
+    public function setBackgrounds($backgrounds) { $this->backgrounds = $backgrounds; return $this; }
 
-    public function setRng(Rng $rng): self { $this->rng = $rng; return $this; }
+    public function setRng($rng) { $this->rng = $rng; return $this; }
 
-    public function build(): RotateCaptcha
+    public function build()
     {
         if ($this->backgrounds === []) {
             throw new ResourceException('旋转验证码必须提供背景图');
         }
-        return new RotateCaptcha($this->options, $this->backgrounds, $this->rng ?? new Rng());
+        return new RotateCaptcha($this->options, $this->backgrounds, isset($this->rng) ? $this->rng : new Rng());
     }
 }

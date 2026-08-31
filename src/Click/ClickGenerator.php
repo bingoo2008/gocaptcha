@@ -14,12 +14,12 @@ use Phgors\GoCaptcha\ImageData\PngImage;
 
 final class ClickGenerator
 {
-    private ClickOptions $options;
-    private ClickResourceBag $resources;
-    private Rng $rng;
-    private bool $shapeMode;
+    private $options;
+    private $resources;
+    private $rng;
+    private $shapeMode;
 
-    public function __construct(ClickOptions $options, ClickResourceBag $resources, Rng $rng, bool $shapeMode)
+    public function __construct($options, $resources, $rng, $shapeMode)
     {
         $this->options = $options;
         $this->resources = $resources;
@@ -27,7 +27,7 @@ final class ClickGenerator
         $this->shapeMode = $shapeMode;
     }
 
-    public function generate(): ClickCaptchaData
+    public function generate()
     {
         $opts = $this->options;
         $imageSize = $opts->getImageSize();
@@ -57,7 +57,7 @@ final class ClickGenerator
         return new ClickCaptchaData($verifyDots, $jpeg, $png);
     }
 
-    private function createMasterCanvas(int $w, int $h): Canvas
+    private function createMasterCanvas($w, $h)
     {
         $bgs = $this->resources->getBackgrounds();
         $bgPath = $this->rng->pick($bgs);
@@ -72,7 +72,7 @@ final class ClickGenerator
      * @param array $chosen 已选定的项
      * @return array<int, array{x:int,y:int,size:int,text:string}>
      */
-    private function placeItems(Canvas $master, array $chosen, $imageSize): array
+    private function placeItems($master, $chosen, $imageSize)
     {
         $opts = $this->options;
         $w = $imageSize->getWidth();
@@ -134,7 +134,7 @@ final class ClickGenerator
         return $placed;
     }
 
-    private function isPositionFree(int $x, int $y, int $size, array $placed): bool
+    private function isPositionFree($x, $y, $size, $placed)
     {
         $minDist = (int)($size * 1.4);
         foreach ($placed as $p) {
@@ -147,11 +147,11 @@ final class ClickGenerator
         return true;
     }
 
-    private function renderItem(Canvas $master, string $text, int $size, int $angle, int $x, int $y, Color $color, ?Font $font): void
+    private function renderItem($master, $text, $size, $angle, $x, $y, $color, $font)
     {
         if ($this->shapeMode) {
             $shapes = $this->resources->getShapes();
-            $path = $shapes[$text] ?? null;
+            $path = isset($shapes[$text]) ? $shapes[$text] : null;
             if ($path === null) {
                 throw new ResourceException('图形素材缺失：' . $text);
             }
@@ -170,7 +170,7 @@ final class ClickGenerator
     /**
      * @param Dot[] $dots
      */
-    private function createThumbCanvas(array $dots, array $chosen, $thumbSize): Canvas
+    private function createThumbCanvas($dots, $chosen, $thumbSize)
     {
         $opts = $this->options;
         $w = $thumbSize->getWidth();
@@ -188,7 +188,7 @@ final class ClickGenerator
             $shapes = $this->resources->getShapes();
             foreach ($dots as $i => $dot) {
                 $key = $chosen[$i];
-                $path = $shapes[$key] ?? null;
+                $path = isset($shapes[$key]) ? $shapes[$key] : null;
                 if ($path === null) {
                     throw new ResourceException('图形素材缺失：' . $key);
                 }
@@ -224,7 +224,7 @@ final class ClickGenerator
         return $canvas;
     }
 
-    private function pickUnique(array $pool, int $n): array
+    private function pickUnique($pool, $n)
     {
         $pool = array_values($pool);
         $keys = $this->rng->shuffle(range(0, count($pool) - 1));

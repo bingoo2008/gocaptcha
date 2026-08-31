@@ -4,14 +4,13 @@ namespace Phgors\GoCaptcha\Tests\Click;
 
 use Phgors\GoCaptcha\Assets\DefaultAssets;
 use Phgors\GoCaptcha\Click\ClickBuilder;
-use PHPUnit\Framework\TestCase;
 
-class ClickShapeGenerateTest extends TestCase
+class ClickShapeGenerateTest extends \PHPUnit_Framework_TestCase
 {
-    private static array $shapePaths = [];
-    private static string $fixtureDir;
+    private static $shapePaths = [];
+    private static $fixtureDir;
 
-    public static function setUpBeforeClass(): void
+    public static function setUpBeforeClass()
     {
         self::$fixtureDir = __DIR__ . '/../fixtures';
         if (!is_dir(self::$fixtureDir)) {
@@ -36,7 +35,7 @@ class ClickShapeGenerateTest extends TestCase
         }
     }
 
-    public function test_shape_mode_generates_without_fonts(): void
+    public function test_shape_mode_generates_without_fonts()
     {
         if (DefaultAssets::backgrounds() === []) {
             self::markTestSkipped('未提供背景素材');

@@ -12,7 +12,7 @@ PHP 行为验证码库（点选 / 滑动 / 旋转），[go-captcha](https://gith
 - **旋转验证码**：圆形缩略图角度对齐
 - **纯无状态**：所有校验器为静态纯函数，答案由调用方存 Session / Cache
 - **内置素材**：自带字体、背景图、拼图套件，零配置即可生成
-- **PHP 7.4+**，仅依赖 `ext-gd`（建议启用 FreeType）
+- **PHP 5.6+**，仅依赖 `ext-gd`（建议启用 FreeType）
 
 ## 安装
 
@@ -20,7 +20,7 @@ PHP 行为验证码库（点选 / 滑动 / 旋转），[go-captcha](https://gith
 composer require phgors/gocaptcha
 ```
 
-要求：PHP >= 7.4，`ext-gd`（建议启用 FreeType 以支持中文字符渲染）。
+要求：PHP >= 5.6，`ext-gd`（建议启用 FreeType 以支持中文字符渲染）。
 
 ## 点选验证码
 

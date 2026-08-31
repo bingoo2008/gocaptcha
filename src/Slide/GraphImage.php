@@ -4,18 +4,18 @@ namespace Phgors\GoCaptcha\Slide;
 
 final class GraphImage
 {
-    private string $overlayPath;
-    private string $maskPath;
-    private string $shadowPath;
+    private $overlayPath;
+    private $maskPath;
+    private $shadowPath;
 
-    public function __construct(string $overlayPath, string $maskPath, string $shadowPath)
+    public function __construct($overlayPath, $maskPath, $shadowPath)
     {
         $this->overlayPath = $overlayPath;
         $this->maskPath = $maskPath;
         $this->shadowPath = $shadowPath;
     }
 
-    public function getOverlayPath(): string { return $this->overlayPath; }
-    public function getMaskPath(): string { return $this->maskPath; }
-    public function getShadowPath(): string { return $this->shadowPath; }
+    public function getOverlayPath() { return $this->overlayPath; }
+    public function getMaskPath() { return $this->maskPath; }
+    public function getShadowPath() { return $this->shadowPath; }
 }

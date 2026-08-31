@@ -5,11 +5,10 @@ namespace Phgors\GoCaptcha\Tests\Click;
 use Phgors\GoCaptcha\Click\ClickBuilder;
 use Phgors\GoCaptcha\Click\ClickOptions;
 use Phgors\GoCaptcha\Assets\DefaultAssets;
-use PHPUnit\Framework\TestCase;
 
-class ClickBuilderTest extends TestCase
+class ClickBuilderTest extends \PHPUnit_Framework_TestCase
 {
-    public function test_builder_make_returns_captcha(): void
+    public function test_builder_make_returns_captcha()
     {
         $captcha = ClickBuilder::make()
             ->setBackgrounds(DefaultAssets::backgrounds())
@@ -19,7 +18,7 @@ class ClickBuilderTest extends TestCase
         self::assertInstanceOf(\Phgors\GoCaptcha\Click\ClickCaptcha::class, $captcha);
     }
 
-    public function test_builder_make_without_backgrounds_throws(): void
+    public function test_builder_make_without_backgrounds_throws()
     {
         $this->expectException(\Phgors\GoCaptcha\Exception\ResourceException::class);
         ClickBuilder::make()
@@ -28,7 +27,7 @@ class ClickBuilderTest extends TestCase
             ->build();
     }
 
-    public function test_builder_requires_chars_count_above_range_max(): void
+    public function test_builder_requires_chars_count_above_range_max()
     {
         $this->expectException(\Phgors\GoCaptcha\Exception\GenerationException::class);
         ClickBuilder::make()

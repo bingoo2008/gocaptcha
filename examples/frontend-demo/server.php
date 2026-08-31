@@ -1,5 +1,4 @@
 <?php
-declare(strict_types=1);
 // examples/frontend-demo/server.php
 // 用法：php -S localhost:8000 -t public server.php
 //   -t public 让内置 server 以 public/ 为文档根服务静态文件
@@ -18,7 +17,7 @@ use Phgors\GoCaptcha\Slide\SlideBuilder;
 use Phgors\GoCaptcha\Slide\SlideValidator;
 
 // ── 缓存 Builder/Captcha（构造一次，反复 generate）─────────────────
-function click_captcha(): \Phgors\GoCaptcha\Click\ClickCaptcha
+function click_captcha()
 {
     static $c = null;
     if ($c === null) {
@@ -31,7 +30,7 @@ function click_captcha(): \Phgors\GoCaptcha\Click\ClickCaptcha
     return $c;
 }
 
-function slide_builder(): SlideBuilder
+function slide_builder()
 {
     static $b = null;
     if ($b === null) {
@@ -45,7 +44,7 @@ function slide_builder(): SlideBuilder
     return $b;
 }
 
-function rotate_captcha(): \Phgors\GoCaptcha\Rotate\RotateCaptcha
+function rotate_captcha()
 {
     static $c = null;
     if ($c === null) {
@@ -57,14 +56,14 @@ function rotate_captcha(): \Phgors\GoCaptcha\Rotate\RotateCaptcha
 }
 
 // ── 工具 ──────────────────────────────────────────────────────────
-function json_out(array $data, int $status = 200): void
+function json_out($data, $status = 200)
 {
     http_response_code($status);
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode($data, JSON_UNESCAPED_SLASHES);
 }
 
-function read_json_body(): array
+function read_json_body()
 {
     $raw = file_get_contents('php://input');
     $data = json_decode($raw, true);
@@ -86,14 +85,14 @@ try {
     // ── Click ─────────────────────────────────────────────────────
     if ($path === '/api/click' && $method === 'GET') {
         $data = click_captcha()->generate();
-        $_SESSION['click_dots'] = array_map(fn($d) => $d->toArray(), $data->getDots());
+        $_SESSION['click_dots'] = array_map(function ($d) { return $d->toArray(); }, $data->getDots());
         json_out(assemble_click($data));
         return;
     }
     if ($path === '/api/click/verify' && $method === 'POST') {
         $body = read_json_body();
-        $points = $body['points'] ?? [];
-        $dots   = $_SESSION['click_dots'] ?? [];
+        $points = isset($body['points']) ? $body['points'] : [];
+        $dots   = isset($_SESSION['click_dots']) ? $_SESSION['click_dots'] : [];
         $ok = ClickValidator::validate($dots, $points, 10);
         json_out(['ok' => $ok]);
         return;
@@ -108,11 +107,11 @@ try {
     }
     if ($path === '/api/slide/verify' && $method === 'POST') {
         $body = read_json_body();
-        $block = $_SESSION['slide_block'] ?? [];
+        $block = isset($_SESSION['slide_block']) ? $_SESSION['slide_block'] : [];
         $ok = SlideValidator::validate(
             $block,
-            (int)($body['x'] ?? -1),
-            (int)($body['y'] ?? -1),
+            (int)(isset($body['x']) ? $body['x'] : -1),
+            (int)(isset($body['y']) ? $body['y'] : -1),
             5
         );
         json_out(['ok' => $ok]);
@@ -128,11 +127,11 @@ try {
     }
     if ($path === '/api/slide-region/verify' && $method === 'POST') {
         $body = read_json_body();
-        $block = $_SESSION['slide_region_block'] ?? [];
+        $block = isset($_SESSION['slide_region_block']) ? $_SESSION['slide_region_block'] : [];
         $ok = SlideValidator::validate(
             $block,
-            (int)($body['x'] ?? -1),
-            (int)($body['y'] ?? -1),
+            (int)(isset($body['x']) ? $body['x'] : -1),
+            (int)(isset($body['y']) ? $body['y'] : -1),
             5
         );
         json_out(['ok' => $ok]);
@@ -148,13 +147,13 @@ try {
     }
     if ($path === '/api/rotate/verify' && $method === 'POST') {
         $body = read_json_body();
-        $answer = (int)($_SESSION['rotate_angle'] ?? -1);
-        $ok = RotateValidator::validate($answer, (int)($body['angle'] ?? -1), 8);
+        $answer = (int)(isset($_SESSION['rotate_angle']) ? $_SESSION['rotate_angle'] : -1);
+        $ok = RotateValidator::validate($answer, (int)(isset($body['angle']) ? $body['angle'] : -1), 8);
         json_out(['ok' => $ok]);
         return;
     }
 
     json_out(['ok' => false, 'error' => 'unknown endpoint'], 404);
-} catch (\Throwable $e) {
+} catch (\Exception $e) {
     json_out(['ok' => false, 'error' => $e->getMessage()], 500);
 }

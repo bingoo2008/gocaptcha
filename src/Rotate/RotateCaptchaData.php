@@ -6,22 +6,22 @@ use Phgors\GoCaptcha\ImageData\PngImage;
 
 final class RotateCaptchaData
 {
-    private RotateBlock $block;
-    private PngImage $masterImage;
-    private PngImage $thumbImage;
+    private $block;
+    private $masterImage;
+    private $thumbImage;
 
-    public function __construct(RotateBlock $block, PngImage $masterImage, PngImage $thumbImage)
+    public function __construct($block, $masterImage, $thumbImage)
     {
         $this->block = $block;
         $this->masterImage = $masterImage;
         $this->thumbImage = $thumbImage;
     }
 
-    public function getBlock(): RotateBlock { return $this->block; }
-    public function getMasterImage(): PngImage { return $this->masterImage; }
-    public function getThumbImage(): PngImage { return $this->thumbImage; }
+    public function getBlock() { return $this->block; }
+    public function getMasterImage() { return $this->masterImage; }
+    public function getThumbImage() { return $this->thumbImage; }
 
-    public function toArray(): array
+    public function toArray()
     {
         return [
             'masterImage' => $this->masterImage->toBase64(),

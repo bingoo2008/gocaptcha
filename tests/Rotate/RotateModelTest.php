@@ -4,16 +4,15 @@ namespace Phgors\GoCaptcha\Tests\Rotate;
 
 use Phgors\GoCaptcha\Rotate\RotateBlock;
 use Phgors\GoCaptcha\Rotate\RotateOptions;
-use PHPUnit\Framework\TestCase;
 
-class RotateModelTest extends TestCase
+class RotateModelTest extends \PHPUnit_Framework_TestCase
 {
-    public function test_block_holds_angle(): void
+    public function test_block_holds_angle()
     {
         self::assertSame(90, (new RotateBlock(90))->getAngle());
     }
 
-    public function test_options_defaults(): void
+    public function test_options_defaults()
     {
         $o = new RotateOptions();
         self::assertSame(220, $o->getImageSquareSize());

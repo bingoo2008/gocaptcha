@@ -3,10 +3,10 @@ namespace Phgors\GoCaptcha\Base;
 
 final class RangeVal
 {
-    private int $min;
-    private int $max;
+    private $min;
+    private $max;
 
-    public function __construct(int $min, int $max)
+    public function __construct($min, $max)
     {
         if ($min > $max) {
             throw new \InvalidArgumentException('min 不能大于 max');
@@ -15,17 +15,17 @@ final class RangeVal
         $this->max = $max;
     }
 
-    public function getMin(): int
+    public function getMin()
     {
         return $this->min;
     }
 
-    public function getMax(): int
+    public function getMax()
     {
         return $this->max;
     }
 
-    public function random(): int
+    public function random()
     {
         return mt_rand($this->min, $this->max);
     }

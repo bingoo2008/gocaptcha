@@ -3,9 +3,9 @@ namespace Phgors\GoCaptcha\Assets;
 
 final class DefaultAssets
 {
-    private static ?AssetLoader $loader = null;
+    private static $loader = null;
 
-    public static function getLoader(): AssetLoader
+    public static function getLoader()
     {
         if (self::$loader === null) {
             self::$loader = new AssetLoader();
@@ -16,7 +16,7 @@ final class DefaultAssets
     /**
      * @return string[]
      */
-    public static function backgrounds(): array
+    public static function backgrounds()
     {
         return self::getLoader()->listFiles('backgrounds', 'jpg');
     }
@@ -24,7 +24,7 @@ final class DefaultAssets
     /**
      * @return Font[]
      */
-    public static function fonts(): array
+    public static function fonts()
     {
         $files = self::getLoader()->listFiles('fonts', 'ttf', 'otf');
         $fonts = [];
@@ -37,25 +37,25 @@ final class DefaultAssets
     /**
      * @return string[]
      */
-    public static function chineseChars(): array
+    public static function chineseChars()
     {
         $chars = require self::getLoader()->requireFile('chars.php');
-        return $chars['chinese'] ?? [];
+        return isset($chars['chinese']) ? $chars['chinese'] : [];
     }
 
     /**
      * @return string[]
      */
-    public static function alnumChars(): array
+    public static function alnumChars()
     {
         $chars = require self::getLoader()->requireFile('chars.php');
-        return $chars['alnum'] ?? [];
+        return isset($chars['alnum']) ? $chars['alnum'] : [];
     }
 
     /**
      * @return string[] 每个元素是 tiles 目录下的子目录路径（含 overlay/mask/shadow）
      */
-    public static function tileSets(): array
+    public static function tileSets()
     {
         $dir = self::getLoader()->getResourcesDir() . '/tiles';
         if (!is_dir($dir)) {

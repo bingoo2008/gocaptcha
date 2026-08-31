@@ -5,14 +5,14 @@ use Phgors\GoCaptcha\Exception\ResourceException;
 
 final class AssetLoader
 {
-    private string $resourcesDir;
+    private $resourcesDir;
 
-    public function __construct(?string $resourcesDir = null)
+    public function __construct($resourcesDir = null)
     {
-        $this->resourcesDir = $resourcesDir ?? dirname(__DIR__, 2) . '/resources';
+        $this->resourcesDir = isset($resourcesDir) ? $resourcesDir : dirname(dirname(__DIR__)) . '/resources';
     }
 
-    public function getResourcesDir(): string
+    public function getResourcesDir()
     {
         return $this->resourcesDir;
     }
@@ -21,7 +21,7 @@ final class AssetLoader
      * @param string ...$extensions 可变数量扩展名，向后兼容单扩展名调用
      * @return string[]
      */
-    public function listFiles(string $subDir, string ...$extensions): array
+    public function listFiles($subDir, ...$extensions)
     {
         $dir = $this->resourcesDir . '/' . trim($subDir, '/');
         if (!is_dir($dir)) {
@@ -36,7 +36,7 @@ final class AssetLoader
         return $result;
     }
 
-    public function requireFile(string $subPath): string
+    public function requireFile($subPath)
     {
         $full = $this->resourcesDir . '/' . ltrim($subPath, '/');
         if (!file_exists($full)) {

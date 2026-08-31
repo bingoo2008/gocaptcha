@@ -4,14 +4,14 @@ namespace Phgors\GoCaptcha\Rotate;
 
 final class RotateBlock
 {
-    private int $angle;
+    private $angle;
 
-    public function __construct(int $angle)
+    public function __construct($angle)
     {
         $this->angle = $angle;
     }
 
-    public function getAngle(): int { return $this->angle; }
+    public function getAngle() { return $this->angle; }
 
-    public function toArray(): array { return ['angle' => $this->angle]; }
+    public function toArray() { return ['angle' => $this->angle]; }
 }

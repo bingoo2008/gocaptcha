@@ -1,7 +1,5 @@
 <?php
-declare(strict_types=1);
 // examples/frontend-demo/tests/AssemblersTest.php
-use PHPUnit\Framework\TestCase;
 use Phgors\GoCaptcha\Click\ClickCaptchaData;
 use Phgors\GoCaptcha\Click\Dot;
 use Phgors\GoCaptcha\ImageData\JpegImage;
@@ -11,19 +9,19 @@ use Phgors\GoCaptcha\Slide\SlideCaptchaData;
 use Phgors\GoCaptcha\Rotate\RotateBlock;
 use Phgors\GoCaptcha\Rotate\RotateCaptchaData;
 
-final class AssemblersTest extends TestCase
+final class AssemblersTest extends \PHPUnit_Framework_TestCase
 {
-    private function jpeg(): JpegImage
+    private function jpeg()
     {
         return new JpegImage(imagecreatetruecolor(10, 10));
     }
 
-    private function png(): PngImage
+    private function png()
     {
         return new PngImage(imagecreatetruecolor(10, 10));
     }
 
-    public function test_assemble_click_returns_image_and_thumb_only(): void
+    public function test_assemble_click_returns_image_and_thumb_only()
     {
         $data = new ClickCaptchaData(
             [new Dot(0, 123, 456, 30)],
@@ -36,7 +34,7 @@ final class AssemblersTest extends TestCase
         $this->assertStringStartsWith('data:image/png;base64,', $out['thumb']);
     }
 
-    public function test_assemble_slide_maps_block_dims_and_uses_given_thumbX(): void
+    public function test_assemble_slide_maps_block_dims_and_uses_given_thumbX()
     {
         $data = new SlideCaptchaData(
             new Block(200, 150, 60, 60, 0),
@@ -57,7 +55,7 @@ final class AssemblersTest extends TestCase
         $this->assertArrayNotHasKey('blockX', $out);
     }
 
-    public function test_assemble_slide_region_uses_given_thumbX_and_thumbY(): void
+    public function test_assemble_slide_region_uses_given_thumbX_and_thumbY()
     {
         $data = new SlideCaptchaData(
             new Block(220, 180, 55, 55, 0),
@@ -71,7 +69,7 @@ final class AssemblersTest extends TestCase
         $this->assertSame(55, $out['thumbHeight']);
     }
 
-    public function test_assemble_rotate_has_zero_angle_and_thumbSize(): void
+    public function test_assemble_rotate_has_zero_angle_and_thumbSize()
     {
         $data = new RotateCaptchaData(
             new RotateBlock(137),                     // 答案角度

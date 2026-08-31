@@ -9,10 +9,10 @@ use Phgors\GoCaptcha\Exception\ResourceException;
 
 final class ClickBuilder
 {
-    private ClickOptions $options;
-    private ClickResourceBag $resources;
-    private ?Rng $rng = null;
-    private bool $shapeMode = false;
+    private $options;
+    private $resources;
+    private $rng = null;
+    private $shapeMode = false;
 
     public function __construct()
     {
@@ -20,69 +20,69 @@ final class ClickBuilder
         $this->resources = new ClickResourceBag();
     }
 
-    public static function make(): self
+    public static function make()
     {
         return new self();
     }
 
-    public function setOptions(ClickOptions $options): self
+    public function setOptions($options)
     {
         $this->options = $options;
         return $this;
     }
 
     /** @param string[] $chars */
-    public function setChars(array $chars): self
+    public function setChars($chars)
     {
         $this->resources->setChars($chars);
         return $this;
     }
 
     /** @param Font[] $fonts */
-    public function setFonts(array $fonts): self
+    public function setFonts($fonts)
     {
         $this->resources->setFonts($fonts);
         return $this;
     }
 
     /** @param string[] $backgrounds */
-    public function setBackgrounds(array $backgrounds): self
+    public function setBackgrounds($backgrounds)
     {
         $this->resources->setBackgrounds($backgrounds);
         return $this;
     }
 
     /** @param array<string,string> $shapes */
-    public function setShapes(array $shapes): self
+    public function setShapes($shapes)
     {
         $this->resources->setShapes($shapes);
         return $this;
     }
 
-    public function setRng(Rng $rng): self
+    public function setRng($rng)
     {
         $this->rng = $rng;
         return $this;
     }
 
-    public function build(): ClickCaptcha
+    public function build()
     {
         $this->validate();
         return new ClickCaptcha(
             $this->options,
             $this->resources,
-            $this->rng ?? new Rng(),
+            isset($this->rng) ? $this->rng : new Rng(),
             $this->shapeMode
         );
     }
 
-    public function buildShape(): ClickCaptcha
+    public function buildShape()
     {
         $this->shapeMode = true;
         return $this->build();
     }
 
-    private function validate(): void
+    private function validate()
     {
         if ($this->resources->getBackgrounds() === []) {
             throw new ResourceException('点选验证码必须提供背景图');

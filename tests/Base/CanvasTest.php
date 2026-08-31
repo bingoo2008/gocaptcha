@@ -6,13 +6,12 @@ use Phgors\GoCaptcha\Base\Canvas;
 use Phgors\GoCaptcha\Base\Color;
 use Phgors\GoCaptcha\Base\Size;
 use Phgors\GoCaptcha\Exception\ResourceException;
-use PHPUnit\Framework\TestCase;
 
-class CanvasTest extends TestCase
+class CanvasTest extends \PHPUnit_Framework_TestCase
 {
     private $tmpBg;
 
-    protected function tearDown(): void
+    protected function tearDown()
     {
         if ($this->tmpBg && file_exists($this->tmpBg)) {
             unlink($this->tmpBg);
@@ -20,7 +19,7 @@ class CanvasTest extends TestCase
         parent::tearDown();
     }
 
-    public function test_create_with_size(): void
+    public function test_create_with_size()
     {
         $c = new Canvas(300, 220);
         self::assertSame(300, $c->getWidth());
@@ -28,7 +27,7 @@ class CanvasTest extends TestCase
         $c->destroy();
     }
 
-    public function test_from_path_jpeg(): void
+    public function test_from_path_jpeg()
     {
         $this->tmpBg = __DIR__ . '/../fixtures/tmp_bg.jpg';
         $src = new Canvas(60, 40);
@@ -41,13 +40,13 @@ class CanvasTest extends TestCase
         $c->destroy();
     }
 
-    public function test_from_missing_path_throws(): void
+    public function test_from_missing_path_throws()
     {
         $this->expectException(ResourceException::class);
         Canvas::fromPath(__DIR__ . '/nonexistent.jpg');
     }
 
-    public function test_fill_and_pixel(): void
+    public function test_fill_and_pixel()
     {
         $c = new Canvas(10, 10);
         $c->fill(Color::fromHex('#000000'));

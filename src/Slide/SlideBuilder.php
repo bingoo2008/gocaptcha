@@ -7,45 +7,45 @@ use Phgors\GoCaptcha\Exception\ResourceException;
 
 final class SlideBuilder
 {
-    private SlideOptions $options;
+    private $options;
     /** @var GraphImage[] */
-    private array $graphs = [];
+    private $graphs = [];
     /** @var string[] */
-    private array $backgrounds = [];
-    private ?Rng $rng = null;
-    private bool $regionMode = false;
+    private $backgrounds = [];
+    private $rng = null;
+    private $regionMode = false;
 
     public function __construct()
     {
         $this->options = new SlideOptions();
     }
 
-    public static function make(): self { return new self(); }
+    public static function make() { return new self(); }
 
-    public function setOptions(SlideOptions $o): self { $this->options = $o; return $this; }
+    public function setOptions($o) { $this->options = $o; return $this; }
 
     /** @param string[] $backgrounds */
-    public function setBackgrounds(array $backgrounds): self { $this->backgrounds = $backgrounds; return $this; }
+    public function setBackgrounds($backgrounds) { $this->backgrounds = $backgrounds; return $this; }
 
     /** @param GraphImage[] $graphs */
-    public function setGraphs(array $graphs): self { $this->graphs = $graphs; return $this; }
+    public function setGraphs($graphs) { $this->graphs = $graphs; return $this; }
 
-    public function setRng(Rng $rng): self { $this->rng = $rng; return $this; }
+    public function setRng($rng) { $this->rng = $rng; return $this; }
 
-    public function build(): SlideCaptcha
+    public function build()
     {
         $this->validate();
         $opts = $this->regionMode ? $this->options->withRegionMode(true) : $this->options;
-        return new SlideCaptcha($opts, $this->graphs, $this->backgrounds, $this->rng ?? new Rng());
+        return new SlideCaptcha($opts, $this->graphs, $this->backgrounds, isset($this->rng) ? $this->rng : new Rng());
     }
 
-    public function buildRegion(): SlideCaptcha
+    public function buildRegion()
     {
         $this->regionMode = true;
         return $this->build();
     }
 
-    private function validate(): void
+    private function validate()
     {
         if ($this->backgrounds === []) {
             throw new ResourceException('滑动验证码必须提供背景图');

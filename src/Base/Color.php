@@ -5,12 +5,12 @@ use Phgors\GoCaptcha\Exception\ResourceException;
 
 final class Color
 {
-    private int $r;
-    private int $g;
-    private int $b;
-    private int $alpha;
+    private $r;
+    private $g;
+    private $b;
+    private $alpha;
 
-    public function __construct(int $r, int $g, int $b, int $alpha = 0)
+    public function __construct($r, $g, $b, $alpha = 0)
     {
         if ($r < 0 || $r > 255 || $g < 0 || $g > 255 || $b < 0 || $b > 255) {
             throw new \InvalidArgumentException('RGB 分量必须在 0-255 之间');
@@ -24,7 +24,7 @@ final class Color
         $this->alpha = $alpha;
     }
 
-    public static function fromHex(string $hex): self
+    public static function fromHex($hex)
     {
         $hex = ltrim($hex, '#');
         if (!ctype_xdigit($hex) || (strlen($hex) !== 3 && strlen($hex) !== 6)) {
@@ -40,12 +40,12 @@ final class Color
         );
     }
 
-    public function getR(): int { return $this->r; }
-    public function getG(): int { return $this->g; }
-    public function getB(): int { return $this->b; }
-    public function getAlpha(): int { return $this->alpha; }
+    public function getR() { return $this->r; }
+    public function getG() { return $this->g; }
+    public function getB() { return $this->b; }
+    public function getAlpha() { return $this->alpha; }
 
-    public function allocate($image): int
+    public function allocate($image)
     {
         $result = imagecolorallocatealpha($image, $this->r, $this->g, $this->b, $this->alpha);
         if ($result === false) {

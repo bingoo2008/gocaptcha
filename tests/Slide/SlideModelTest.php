@@ -5,11 +5,10 @@ namespace Phgors\GoCaptcha\Tests\Slide;
 use Phgors\GoCaptcha\Slide\Block;
 use Phgors\GoCaptcha\Slide\GraphImage;
 use Phgors\GoCaptcha\Slide\SlideOptions;
-use PHPUnit\Framework\TestCase;
 
-class SlideModelTest extends TestCase
+class SlideModelTest extends \PHPUnit_Framework_TestCase
 {
-    public function test_block_holds_values(): void
+    public function test_block_holds_values()
     {
         $b = new Block(120, 80, 60, 60, 0);
         self::assertSame(120, $b->getX());
@@ -18,7 +17,7 @@ class SlideModelTest extends TestCase
         self::assertSame(0, $b->getAngle());
     }
 
-    public function test_graph_image_holds_paths(): void
+    public function test_graph_image_holds_paths()
     {
         $g = new GraphImage('/p/overlay.png', '/p/mask.png', '/p/shadow.png');
         self::assertSame('/p/overlay.png', $g->getOverlayPath());
@@ -26,7 +25,7 @@ class SlideModelTest extends TestCase
         self::assertSame('/p/shadow.png', $g->getShadowPath());
     }
 
-    public function test_slide_options_defaults(): void
+    public function test_slide_options_defaults()
     {
         $o = new SlideOptions();
         self::assertSame(300, $o->getImageSize()->getWidth());

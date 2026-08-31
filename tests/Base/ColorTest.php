@@ -2,11 +2,10 @@
 namespace Phgors\GoCaptcha\Tests\Base;
 
 use Phgors\GoCaptcha\Base\Color;
-use PHPUnit\Framework\TestCase;
 
-class ColorTest extends TestCase
+class ColorTest extends \PHPUnit_Framework_TestCase
 {
-    public function test_from_hex_6_digits(): void
+    public function test_from_hex_6_digits()
     {
         $c = Color::fromHex('#FF8800');
         self::assertSame(255, $c->getR());
@@ -14,7 +13,7 @@ class ColorTest extends TestCase
         self::assertSame(0, $c->getB());
     }
 
-    public function test_from_hex_without_hash(): void
+    public function test_from_hex_without_hash()
     {
         $c = Color::fromHex('00ff00');
         self::assertSame(0, $c->getR());
@@ -22,7 +21,7 @@ class ColorTest extends TestCase
         self::assertSame(0, $c->getB());
     }
 
-    public function test_from_hex_3_digits_expanded(): void
+    public function test_from_hex_3_digits_expanded()
     {
         $c = Color::fromHex('#f80');
         self::assertSame(255, $c->getR());
@@ -30,32 +29,32 @@ class ColorTest extends TestCase
         self::assertSame(0, $c->getB());
     }
 
-    public function test_default_alpha_is_zero(): void
+    public function test_default_alpha_is_zero()
     {
         $c = Color::fromHex('#000000');
         self::assertSame(0, $c->getAlpha());
     }
 
-    public function test_invalid_hex_throws(): void
+    public function test_invalid_hex_throws()
     {
         $this->expectException(\InvalidArgumentException::class);
         Color::fromHex('xyz');
     }
 
-    public function test_rgb_out_of_range_throws(): void
+    public function test_rgb_out_of_range_throws()
     {
         $this->expectException(\InvalidArgumentException::class);
         new Color(300, 0, 0);
     }
 
-    public function test_allocate_returns_int(): void
+    public function test_allocate_returns_int()
     {
         $im = imagecreatetruecolor(10, 10);
-        self::assertIsInt(Color::fromHex('#ff8800')->allocate($im));
+        self::assertInternalType('int', Color::fromHex('#ff8800')->allocate($im));
         imagedestroy($im);
     }
 
-    public function test_allocate_throws_when_color_table_full(): void
+    public function test_allocate_throws_when_color_table_full()
     {
         $im = imagecreate(10, 10);
         for ($i = 0; $i < 256; $i++) {

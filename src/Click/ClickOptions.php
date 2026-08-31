@@ -7,17 +7,17 @@ use Phgors\GoCaptcha\Base\RangeVal;
 
 final class ClickOptions
 {
-    private Size $imageSize;
-    private Size $thumbSize;
-    private RangeVal $rangeLen;
-    private RangeVal $rangeVerifyLen;
-    private RangeVal $rangeSize;
+    private $imageSize;
+    private $thumbSize;
+    private $rangeLen;
+    private $rangeVerifyLen;
+    private $rangeSize;
     /** @var string[] */
-    private array $rangeColors;
-    private bool $displayShadow;
-    private string $shadowColor;
-    private int $shadowOffsetX;
-    private int $shadowOffsetY;
+    private $rangeColors;
+    private $displayShadow;
+    private $shadowColor;
+    private $shadowOffsetX;
+    private $shadowOffsetY;
 
     public function __construct()
     {
@@ -33,26 +33,26 @@ final class ClickOptions
         $this->shadowOffsetY = 1;
     }
 
-    public function getImageSize(): Size { return $this->imageSize; }
-    public function getThumbSize(): Size { return $this->thumbSize; }
-    public function getRangeLen(): RangeVal { return $this->rangeLen; }
-    public function getRangeVerifyLen(): RangeVal { return $this->rangeVerifyLen; }
-    public function getRangeSize(): RangeVal { return $this->rangeSize; }
+    public function getImageSize() { return $this->imageSize; }
+    public function getThumbSize() { return $this->thumbSize; }
+    public function getRangeLen() { return $this->rangeLen; }
+    public function getRangeVerifyLen() { return $this->rangeVerifyLen; }
+    public function getRangeSize() { return $this->rangeSize; }
     /** @return string[] */
-    public function getRangeColors(): array { return $this->rangeColors; }
-    public function isDisplayShadow(): bool { return $this->displayShadow; }
-    public function getShadowColor(): string { return $this->shadowColor; }
-    public function getShadowOffsetX(): int { return $this->shadowOffsetX; }
-    public function getShadowOffsetY(): int { return $this->shadowOffsetY; }
+    public function getRangeColors() { return $this->rangeColors; }
+    public function isDisplayShadow() { return $this->displayShadow; }
+    public function getShadowColor() { return $this->shadowColor; }
+    public function getShadowOffsetX() { return $this->shadowOffsetX; }
+    public function getShadowOffsetY() { return $this->shadowOffsetY; }
 
-    public function withImageSize(Size $s): self { $c = clone $this; $c->imageSize = $s; return $c; }
-    public function withThumbSize(Size $s): self { $c = clone $this; $c->thumbSize = $s; return $c; }
-    public function withRangeLen(RangeVal $r): self { $c = clone $this; $c->rangeLen = $r; return $c; }
-    public function withRangeVerifyLen(RangeVal $r): self { $c = clone $this; $c->rangeVerifyLen = $r; return $c; }
-    public function withRangeSize(RangeVal $r): self { $c = clone $this; $c->rangeSize = $r; return $c; }
+    public function withImageSize($s) { $c = clone $this; $c->imageSize = $s; return $c; }
+    public function withThumbSize($s) { $c = clone $this; $c->thumbSize = $s; return $c; }
+    public function withRangeLen($r) { $c = clone $this; $c->rangeLen = $r; return $c; }
+    public function withRangeVerifyLen($r) { $c = clone $this; $c->rangeVerifyLen = $r; return $c; }
+    public function withRangeSize($r) { $c = clone $this; $c->rangeSize = $r; return $c; }
     /** @param string[] $colors */
-    public function withRangeColors(array $colors): self { $c = clone $this; $c->rangeColors = $colors; return $c; }
-    public function withDisplayShadow(bool $v): self { $c = clone $this; $c->displayShadow = $v; return $c; }
-    public function withShadowColor(string $hex): self { $c = clone $this; $c->shadowColor = $hex; return $c; }
-    public function withShadowOffset(int $x, int $y): self { $c = clone $this; $c->shadowOffsetX = $x; $c->shadowOffsetY = $y; return $c; }
+    public function withRangeColors($colors) { $c = clone $this; $c->rangeColors = $colors; return $c; }
+    public function withDisplayShadow($v) { $c = clone $this; $c->displayShadow = $v; return $c; }
+    public function withShadowColor($hex) { $c = clone $this; $c->shadowColor = $hex; return $c; }
+    public function withShadowOffset($x, $y) { $c = clone $this; $c->shadowOffsetX = $x; $c->shadowOffsetY = $y; return $c; }
 }

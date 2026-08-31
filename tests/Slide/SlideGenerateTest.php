@@ -5,11 +5,10 @@ namespace Phgors\GoCaptcha\Tests\Slide;
 use Phgors\GoCaptcha\Slide\SlideBuilder;
 use Phgors\GoCaptcha\Slide\SlideCaptchaData;
 use Phgors\GoCaptcha\Assets\DefaultAssets;
-use PHPUnit\Framework\TestCase;
 
-class SlideGenerateTest extends TestCase
+class SlideGenerateTest extends \PHPUnit_Framework_TestCase
 {
-    public function test_generate_returns_master_and_tile(): void
+    public function test_generate_returns_master_and_tile()
     {
         $graphSets = DefaultAssets::tileSets();
         if ($graphSets === []) {
@@ -36,7 +35,7 @@ class SlideGenerateTest extends TestCase
         self::assertGreaterThan(0, $data->getBlock()->getX());
     }
 
-    public function test_base_mode_block_angle_is_zero(): void
+    public function test_base_mode_block_angle_is_zero()
     {
         $graphSets = DefaultAssets::tileSets();
         if ($graphSets === []) {

@@ -6,11 +6,10 @@ use Phgors\GoCaptcha\Click\Dot;
 use Phgors\GoCaptcha\Click\ClickOptions;
 use Phgors\GoCaptcha\Base\Size;
 use Phgors\GoCaptcha\Base\RangeVal;
-use PHPUnit\Framework\TestCase;
 
-class DotTest extends TestCase
+class DotTest extends \PHPUnit_Framework_TestCase
 {
-    public function test_dot_holds_values(): void
+    public function test_dot_holds_values()
     {
         $d = new Dot(0, 100, 120, 32);
         self::assertSame(0, $d->getIndex());
@@ -19,7 +18,7 @@ class DotTest extends TestCase
         self::assertSame(32, $d->getSize());
     }
 
-    public function test_click_options_defaults(): void
+    public function test_click_options_defaults()
     {
         $o = new ClickOptions();
         self::assertSame(300, $o->getImageSize()->getWidth());
@@ -29,7 +28,7 @@ class DotTest extends TestCase
         self::assertFalse($o->isDisplayShadow());
     }
 
-    public function test_click_options_with_chain(): void
+    public function test_click_options_with_chain()
     {
         $o = (new ClickOptions())
             ->withImageSize(new Size(400, 300))

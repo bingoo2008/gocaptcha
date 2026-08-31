@@ -9,18 +9,18 @@ use Phgors\GoCaptcha\ImageData\PngImage;
 
 final class SlideGenerator
 {
-    private SlideOptions $options;
+    private $options;
     /** @var GraphImage[] */
-    private array $graphs;
+    private $graphs;
     /** @var string[] */
-    private array $backgrounds;
-    private Rng $rng;
+    private $backgrounds;
+    private $rng;
 
     /**
      * @param GraphImage[] $graphs
      * @param string[] $backgrounds
      */
-    public function __construct(SlideOptions $options, array $graphs, array $backgrounds, Rng $rng)
+    public function __construct($options, $graphs, $backgrounds, $rng)
     {
         $this->options = $options;
         $this->graphs = $graphs;
@@ -28,7 +28,7 @@ final class SlideGenerator
         $this->rng = $rng;
     }
 
-    public function generate(): SlideCaptchaData
+    public function generate()
     {
         $imgSize = $this->options->getImageSize();
         $graph = $this->rng->pick($this->graphs);

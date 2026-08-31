@@ -5,15 +5,14 @@ namespace Phgors\GoCaptcha\Tests\Slide;
 use Phgors\GoCaptcha\Base\Canvas;
 use Phgors\GoCaptcha\Base\Color;
 use Phgors\GoCaptcha\Slide\MaskProcessor;
-use PHPUnit\Framework\TestCase;
 
-class MaskProcessorTest extends TestCase
+class MaskProcessorTest extends \PHPUnit_Framework_TestCase
 {
     /**
      * 官方素材形状信息在 alpha 通道：alpha=0 形状内、alpha=127 形状外。
      * applyAlpha 应在形状内显示 bgCrop 内容，形状外透明。
      */
-    public function test_apply_alpha_shows_bg_crop_inside_shape_and_transparent_outside(): void
+    public function test_apply_alpha_shows_bg_crop_inside_shape_and_transparent_outside()
     {
         $size = 8;
         $half = $size / 2;
@@ -47,7 +46,7 @@ class MaskProcessorTest extends TestCase
     /**
      * cutHole 应在 mask 形状内按 shadow 叠阴影（变暗），形状外保持原样。
      */
-    public function test_cut_hole_darkens_master_inside_shape(): void
+    public function test_cut_hole_darkens_master_inside_shape()
     {
         $size = 8;
         $half = $size / 2;
@@ -77,7 +76,7 @@ class MaskProcessorTest extends TestCase
         $shadow->destroy();
     }
 
-    private function filledAlphaCanvas(int $size, int $alpha): Canvas
+    private function filledAlphaCanvas($size, $alpha)
     {
         $c = new Canvas($size, $size);
         imagealphablending($c->getResource(), false);
@@ -86,7 +85,7 @@ class MaskProcessorTest extends TestCase
         return $c;
     }
 
-    private function redAt(Canvas $c, int $x, int $y): int
+    private function redAt($c, $x, $y)
     {
         $rgb = imagecolorat($c->getResource(), $x, $y);
         return ($rgb >> 16) & 0xFF;

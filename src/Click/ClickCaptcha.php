@@ -6,12 +6,12 @@ use Phgors\GoCaptcha\Base\Rng;
 
 final class ClickCaptcha
 {
-    private ClickOptions $options;
-    private ClickResourceBag $resources;
-    private Rng $rng;
-    private bool $shapeMode;
+    private $options;
+    private $resources;
+    private $rng;
+    private $shapeMode;
 
-    public function __construct(ClickOptions $options, ClickResourceBag $resources, Rng $rng, bool $shapeMode)
+    public function __construct($options, $resources, $rng, $shapeMode)
     {
         $this->options = $options;
         $this->resources = $resources;
@@ -19,7 +19,7 @@ final class ClickCaptcha
         $this->shapeMode = $shapeMode;
     }
 
-    public function generate(): ClickCaptchaData
+    public function generate()
     {
         return (new ClickGenerator($this->options, $this->resources, $this->rng, $this->shapeMode))->generate();
     }

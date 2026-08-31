@@ -8,14 +8,14 @@ use Phgors\GoCaptcha\ImageData\PngImage;
 final class ClickCaptchaData
 {
     /** @var Dot[] */
-    private array $dots;
-    private JpegImage $masterImage;
-    private PngImage $thumbImage;
+    private $dots;
+    private $masterImage;
+    private $thumbImage;
 
     /**
      * @param Dot[] $dots
      */
-    public function __construct(array $dots, JpegImage $masterImage, PngImage $thumbImage)
+    public function __construct($dots, $masterImage, $thumbImage)
     {
         $this->dots = $dots;
         $this->masterImage = $masterImage;
@@ -23,15 +23,15 @@ final class ClickCaptchaData
     }
 
     /** @return Dot[] */
-    public function getDots(): array { return $this->dots; }
+    public function getDots() { return $this->dots; }
 
-    public function getMasterImage(): JpegImage { return $this->masterImage; }
-    public function getThumbImage(): PngImage { return $this->thumbImage; }
+    public function getMasterImage() { return $this->masterImage; }
+    public function getThumbImage() { return $this->thumbImage; }
 
     /**
      * 仅暴露前端需要的字段（图像 base64），不暴露答案 dots。
      */
-    public function toArray(): array
+    public function toArray()
     {
         return [
             'masterImage' => $this->masterImage->toBase64(),

@@ -8,10 +8,10 @@ final class Canvas
 {
     /** @var resource|\GdImage */
     private $resource;
-    private int $width;
-    private int $height;
+    private $width;
+    private $height;
 
-    public function __construct(int $width, int $height)
+    public function __construct($width, $height)
     {
         if ($width <= 0 || $height <= 0) {
             throw new \InvalidArgumentException('画布尺寸必须为正数');
@@ -29,7 +29,7 @@ final class Canvas
         imagefill($res, 0, 0, $transparent);
     }
 
-    public static function fromPath(string $path): self
+    public static function fromPath($path)
     {
         if (!file_exists($path)) {
             throw new ResourceException('图片不存在：' . $path);
@@ -73,20 +73,20 @@ final class Canvas
         return $res;
     }
 
-    public function getWidth(): int { return $this->width; }
-    public function getHeight(): int { return $this->height; }
+    public function getWidth() { return $this->width; }
+    public function getHeight() { return $this->height; }
 
-    public function allocateColor(Color $color): int
+    public function allocateColor($color)
     {
         return imagecolorallocatealpha($this->resource, $color->getR(), $color->getG(), $color->getB(), $color->getAlpha());
     }
 
-    public function fill(Color $color): void
+    public function fill($color)
     {
         imagefill($this->resource, 0, 0, $this->allocateColor($color));
     }
 
-    public function setPixel(int $x, int $y, int $color): void
+    public function setPixel($x, $y, $color)
     {
         imagesetpixel($this->resource, $x, $y, $color);
     }
@@ -94,7 +94,7 @@ final class Canvas
     /**
      * @return array{0:int,1:int,2:int}|null [r,g,b]
      */
-    public function getRgbAt(int $x, int $y): ?array
+    public function getRgbAt($x, $y)
     {
         $rgb = imagecolorat($this->resource, $x, $y);
         if ($rgb === false) {
@@ -103,7 +103,7 @@ final class Canvas
         return [(int)(($rgb >> 16) & 0xFF), (int)(($rgb >> 8) & 0xFF), (int)($rgb & 0xFF)];
     }
 
-    public function getAlphaAt(int $x, int $y): int
+    public function getAlphaAt($x, $y)
     {
         $rgb = imagecolorat($this->resource, $x, $y);
         if ($rgb === false) {
@@ -112,27 +112,27 @@ final class Canvas
         return (int)(($rgb >> 24) & 0x7F);
     }
 
-    public function copy(self $src, int $dstX, int $dstY, int $srcX, int $srcY, int $w, int $h): void
+    public function copy($src, $dstX, $dstY, $srcX, $srcY, $w, $h)
     {
         imagecopy($this->resource, $src->getResource(), $dstX, $dstY, $srcX, $srcY, $w, $h);
     }
 
-    public function copyResampled(self $src, int $dstX, int $dstY, int $srcX, int $srcY, int $dstW, int $dstH, int $srcW, int $srcH): void
+    public function copyResampled($src, $dstX, $dstY, $srcX, $srcY, $dstW, $dstH, $srcW, $srcH)
     {
         imagecopyresampled($this->resource, $src->getResource(), $dstX, $dstY, $srcX, $srcY, $dstW, $dstH, $srcW, $srcH);
     }
 
-    public function mergeAlpha(self $src, int $dstX, int $dstY, int $w, int $h): void
+    public function mergeAlpha($src, $dstX, $dstY, $w, $h)
     {
         imagecopy($this->resource, $src->getResource(), $dstX, $dstY, 0, 0, $w, $h);
     }
 
-    public function ttfText(float $size, float $angle, int $x, int $y, int $color, string $fontPath, string $text): void
+    public function ttfText($size, $angle, $x, $y, $color, $fontPath, $text)
     {
         imagettftext($this->resource, $size, $angle, $x, $y, $color, $fontPath, $text);
     }
 
-    public function rotate(float $angle, int $backgroundColor): self
+    public function rotate($angle, $backgroundColor)
     {
         $rotated = imagerotate($this->resource, $angle, $backgroundColor);
         if ($rotated === false) {
@@ -144,7 +144,7 @@ final class Canvas
         return $c;
     }
 
-    public function crop(int $x, int $y, int $w, int $h): self
+    public function crop($x, $y, $w, $h)
     {
         $cropped = imagecrop($this->resource, ['x' => $x, 'y' => $y, 'width' => $w, 'height' => $h]);
         if ($cropped === false) {
@@ -156,7 +156,7 @@ final class Canvas
         return $c;
     }
 
-    public function destroy(): void
+    public function destroy()
     {
         if ($this->resource !== null) {
             imagedestroy($this->resource);

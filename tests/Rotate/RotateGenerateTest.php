@@ -5,11 +5,10 @@ namespace Phgors\GoCaptcha\Tests\Rotate;
 use Phgors\GoCaptcha\Rotate\RotateBuilder;
 use Phgors\GoCaptcha\Rotate\RotateCaptchaData;
 use Phgors\GoCaptcha\Assets\DefaultAssets;
-use PHPUnit\Framework\TestCase;
 
-class RotateGenerateTest extends TestCase
+class RotateGenerateTest extends \PHPUnit_Framework_TestCase
 {
-    public function test_generate_returns_master_and_thumb(): void
+    public function test_generate_returns_master_and_thumb()
     {
         if (DefaultAssets::backgrounds() === []) {
             self::markTestSkipped('未提供背景素材');
@@ -31,7 +30,7 @@ class RotateGenerateTest extends TestCase
      * master 应为圆形透明 PNG（对齐官方 go-captcha：master 正立圆形，不旋转）。
      * 回归：原实现 master 为旋转后的方形 JPEG，四角露黑色填充。
      */
-    public function test_master_is_circular_png_without_black_corners(): void
+    public function test_master_is_circular_png_without_black_corners()
     {
         if (DefaultAssets::backgrounds() === []) {
             self::markTestSkipped('未提供背景素材');
@@ -49,7 +48,8 @@ class RotateGenerateTest extends TestCase
             $im = imagecreatefromstring($bin);
             $w = imagesx($im);
             // 四角应落在圆形遮罩之外（透明）
-            foreach ([[2, 2], [$w - 3, 2], [2, $w - 3], [$w - 3, $w - 3]] as [$cx, $cy]) {
+            foreach (array(array(2, 2), array($w - 3, 2), array(2, $w - 3), array($w - 3, $w - 3)) as $pt) {
+                list($cx, $cy) = $pt;
                 $c = imagecolorat($im, $cx, $cy);
                 $a = ($c >> 24) & 0x7F;
                 if ($a < 60) {

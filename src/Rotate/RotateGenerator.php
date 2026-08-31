@@ -9,20 +9,20 @@ use Phgors\GoCaptcha\ImageData\PngImage;
 
 final class RotateGenerator
 {
-    private RotateOptions $options;
+    private $options;
     /** @var string[] */
-    private array $backgrounds;
-    private Rng $rng;
+    private $backgrounds;
+    private $rng;
 
     /** @param string[] $backgrounds */
-    public function __construct(RotateOptions $options, array $backgrounds, Rng $rng)
+    public function __construct($options, $backgrounds, $rng)
     {
         $this->options = $options;
         $this->backgrounds = $backgrounds;
         $this->rng = $rng;
     }
 
-    public function generate(): RotateCaptchaData
+    public function generate()
     {
         $size = $this->options->getImageSquareSize();
         $thumbSize = $this->options->getThumbSquareSize();
@@ -70,7 +70,7 @@ final class RotateGenerator
     /**
      * 圆形遮罩：圆内按 alphaRatio 保留不透明度，圆外及边缘 1.5px 抗锯齿过渡为透明。
      */
-    private function applyCircleAlpha(Canvas $canvas, float $alphaRatio): void
+    private function applyCircleAlpha($canvas, $alphaRatio)
     {
         $side = $canvas->getWidth();
         $center = $side / 2;

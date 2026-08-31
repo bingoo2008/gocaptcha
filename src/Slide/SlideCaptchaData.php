@@ -7,22 +7,22 @@ use Phgors\GoCaptcha\ImageData\PngImage;
 
 final class SlideCaptchaData
 {
-    private Block $block;
-    private JpegImage $masterImage;
-    private PngImage $tileImage;
+    private $block;
+    private $masterImage;
+    private $tileImage;
 
-    public function __construct(Block $block, JpegImage $masterImage, PngImage $tileImage)
+    public function __construct($block, $masterImage, $tileImage)
     {
         $this->block = $block;
         $this->masterImage = $masterImage;
         $this->tileImage = $tileImage;
     }
 
-    public function getBlock(): Block { return $this->block; }
-    public function getMasterImage(): JpegImage { return $this->masterImage; }
-    public function getTileImage(): PngImage { return $this->tileImage; }
+    public function getBlock() { return $this->block; }
+    public function getMasterImage() { return $this->masterImage; }
+    public function getTileImage() { return $this->tileImage; }
 
-    public function toArray(): array
+    public function toArray()
     {
         return [
             'masterImage' => $this->masterImage->toBase64(),

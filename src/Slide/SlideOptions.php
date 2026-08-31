@@ -7,11 +7,11 @@ use Phgors\GoCaptcha\Base\RangeVal;
 
 final class SlideOptions
 {
-    private Size $imageSize;
-    private RangeVal $rangeGraphSize;
-    private int $graphNumber;
-    private bool $enableGraphVerticalRandom;
-    private bool $regionMode;
+    private $imageSize;
+    private $rangeGraphSize;
+    private $graphNumber;
+    private $enableGraphVerticalRandom;
+    private $regionMode;
 
     public function __construct()
     {
@@ -22,15 +22,15 @@ final class SlideOptions
         $this->regionMode = false;
     }
 
-    public function getImageSize(): Size { return $this->imageSize; }
-    public function getRangeGraphSize(): RangeVal { return $this->rangeGraphSize; }
-    public function getGraphNumber(): int { return $this->graphNumber; }
-    public function isEnableGraphVerticalRandom(): bool { return $this->enableGraphVerticalRandom; }
-    public function isRegionMode(): bool { return $this->regionMode; }
+    public function getImageSize() { return $this->imageSize; }
+    public function getRangeGraphSize() { return $this->rangeGraphSize; }
+    public function getGraphNumber() { return $this->graphNumber; }
+    public function isEnableGraphVerticalRandom() { return $this->enableGraphVerticalRandom; }
+    public function isRegionMode() { return $this->regionMode; }
 
-    public function withImageSize(Size $s): self { $c = clone $this; $c->imageSize = $s; return $c; }
-    public function withRangeGraphSize(RangeVal $r): self { $c = clone $this; $c->rangeGraphSize = $r; return $c; }
-    public function withGraphNumber(int $n): self { $c = clone $this; $c->graphNumber = $n; return $c; }
-    public function withEnableGraphVerticalRandom(bool $v): self { $c = clone $this; $c->enableGraphVerticalRandom = $v; return $c; }
-    public function withRegionMode(bool $v): self { $c = clone $this; $c->regionMode = $v; return $c; }
+    public function withImageSize($s) { $c = clone $this; $c->imageSize = $s; return $c; }
+    public function withRangeGraphSize($r) { $c = clone $this; $c->rangeGraphSize = $r; return $c; }
+    public function withGraphNumber($n) { $c = clone $this; $c->graphNumber = $n; return $c; }
+    public function withEnableGraphVerticalRandom($v) { $c = clone $this; $c->enableGraphVerticalRandom = $v; return $c; }
+    public function withRegionMode($v) { $c = clone $this; $c->regionMode = $v; return $c; }
 }

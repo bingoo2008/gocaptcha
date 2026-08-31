@@ -3,10 +3,10 @@ namespace Phgors\GoCaptcha\Base;
 
 final class Rng
 {
-    private ?int $seed;
-    private int $state;
+    private $seed;
+    private $state;
 
-    public function __construct(?int $seed = null)
+    public function __construct($seed = null)
     {
         $this->seed = $seed;
         if ($seed !== null) {
@@ -17,7 +17,9 @@ final class Rng
         }
     }
 
-    private function next32(): int
+    private function randomInt($min, $max) { return function_exists('random_int') ? random_int($min, $max) : mt_rand($min, $max); }
+
+    private function next32()
     {
         $x = $this->state;
         $x ^= ($x << 13) & 0xFFFFFFFF;
@@ -27,24 +29,24 @@ final class Rng
         return $this->state;
     }
 
-    public function getInt(int $min, int $max): int
+    public function getInt($min, $max)
     {
         if ($min > $max) {
             throw new \InvalidArgumentException('min 不能大于 max');
         }
         if ($this->seed === null) {
-            return random_int($min, $max);
+            return $this->randomInt($min, $max);
         }
         $range = $max - $min;
         return $min + (int)($this->next32() % ($range + 1));
     }
 
-    public function range(RangeVal $range): int
+    public function range($range)
     {
         return $this->getInt($range->getMin(), $range->getMax());
     }
 
-    public function pick(array $items)
+    public function pick($items)
     {
         if ($items === []) {
             throw new \InvalidArgumentException('不能从空数组选取');
@@ -53,12 +55,12 @@ final class Rng
         return array_values($items)[$index];
     }
 
-    public function shuffle(array $items): array
+    public function shuffle($items)
     {
         $arr = array_values($items);
         for ($i = count($arr) - 1; $i > 0; $i--) {
             $j = $this->getInt(0, $i);
-            [$arr[$i], $arr[$j]] = [$arr[$j], $arr[$i]];
+            list($arr[$i], $arr[$j]) = array($arr[$j], $arr[$i]);
         }
         return $arr;
     }

@@ -4,13 +4,13 @@ namespace Phgors\GoCaptcha\Slide;
 
 final class Block
 {
-    private int $x;
-    private int $y;
-    private int $width;
-    private int $height;
-    private int $angle;
+    private $x;
+    private $y;
+    private $width;
+    private $height;
+    private $angle;
 
-    public function __construct(int $x, int $y, int $width, int $height, int $angle)
+    public function __construct($x, $y, $width, $height, $angle)
     {
         $this->x = $x;
         $this->y = $y;
@@ -19,13 +19,13 @@ final class Block
         $this->angle = $angle;
     }
 
-    public function getX(): int { return $this->x; }
-    public function getY(): int { return $this->y; }
-    public function getWidth(): int { return $this->width; }
-    public function getHeight(): int { return $this->height; }
-    public function getAngle(): int { return $this->angle; }
+    public function getX() { return $this->x; }
+    public function getY() { return $this->y; }
+    public function getWidth() { return $this->width; }
+    public function getHeight() { return $this->height; }
+    public function getAngle() { return $this->angle; }
 
-    public function toArray(): array
+    public function toArray()
     {
         return ['x' => $this->x, 'y' => $this->y, 'width' => $this->width, 'height' => $this->height, 'angle' => $this->angle];
     }
